@@ -70,36 +70,61 @@ class RegistrarHallazgoActivity : BaseProtectedActivity() {
         btnFrontal.setOnClickListener { esFrontal = true; mostrarDialogoSeleccionImagen() }
         btnTrasera.setOnClickListener { esFrontal = false; mostrarDialogoSeleccionImagen() }
 
-        val enviarDatos = { finalizar: Boolean ->
+        // AQUÍ ESTÁ LA MAGIA: Lo convertimos en una función local para poder usar "return" limpio
+        fun enviarDatos(finalizar: Boolean) {
             val num = etNumero.text.toString().trim()
             val exp = etExp.text.toString().trim()
             val nac = etNac.text.toString().trim()
             val ubi = etUbicacion.text.toString().trim()
+            val tipo = spinnerTipo.selectedItem.toString()
 
+            // 1. VALIDACIÓN: Campos de texto llenos
             if (num.isEmpty() || exp.isEmpty() || nac.isEmpty() || ubi.isEmpty()) {
-                Toast.makeText(this, "Por favor llene todos los campos", Toast.LENGTH_SHORT).show()
-            } else {
-                Toast.makeText(this, "Subiendo documento...", Toast.LENGTH_SHORT).show()
-                val request = DocumentoRequest(spinnerTipo.selectedItem.toString(), num, exp, nac, ubi, imagenFrontalBase64, imagenTraseraBase64, switchRec.isChecked)
-
-                RetrofitClient.instance.registrarHallazgo("Bearer ${SessionManager.token}", request).enqueue(object : Callback<Void> {
-                    override fun onResponse(call: Call<Void>, response: Response<Void>) {
-                        if (response.isSuccessful) {
-                            Toast.makeText(this@RegistrarHallazgoActivity, "Guardado exitosamente", Toast.LENGTH_SHORT).show()
-                            if (finalizar) finish() else limpiarFormulario(etNumero, etExp, etNac, etUbicacion)
-                        } else {
-                            Toast.makeText(this@RegistrarHallazgoActivity, "Error en el servidor: " + response.code(), Toast.LENGTH_LONG).show()
-                        }
-                    }
-                    override fun onFailure(call: Call<Void>, t: Throwable) {
-                        Toast.makeText(this@RegistrarHallazgoActivity, "Error de red", Toast.LENGTH_SHORT).show()
-                    }
-                })
+                Toast.makeText(this@RegistrarHallazgoActivity, "Debe llenar todos los campos de texto", Toast.LENGTH_LONG).show()
+                return // Sale de la función sin error
             }
+
+            // 2. VALIDACIÓN INTELIGENTE: Longitud del documento
+            if (!validarDocumento(tipo, num)) {
+                etNumero.error = "Longitud no válida para $tipo"
+                etNumero.requestFocus()
+                return // Sale de la función sin error
+            }
+
+            // 3. VALIDACIÓN: Fotos Obligatorias
+            if (imagenFrontalBase64 == null || imagenTraseraBase64 == null) {
+                Toast.makeText(this@RegistrarHallazgoActivity, "Es obligatorio subir las dos fotografías del documento", Toast.LENGTH_LONG).show()
+                return // Sale de la función sin error
+            }
+
+            Toast.makeText(this@RegistrarHallazgoActivity, "Subiendo documento seguro...", Toast.LENGTH_SHORT).show()
+            val request = DocumentoRequest(tipo, num, exp, nac, ubi, imagenFrontalBase64, imagenTraseraBase64, switchRec.isChecked)
+
+            RetrofitClient.instance.registrarHallazgo("Bearer ${SessionManager.token}", request).enqueue(object : Callback<Void> {
+                override fun onResponse(call: Call<Void>, response: Response<Void>) {
+                    if (response.isSuccessful) {
+                        Toast.makeText(this@RegistrarHallazgoActivity, "Guardado exitosamente", Toast.LENGTH_SHORT).show()
+                        if (finalizar) finish() else limpiarFormulario(etNumero, etExp, etNac, etUbicacion)
+                    } else {
+                        Toast.makeText(this@RegistrarHallazgoActivity, "Error en el servidor: " + response.code(), Toast.LENGTH_LONG).show()
+                    }
+                }
+                override fun onFailure(call: Call<Void>, t: Throwable) {
+                    Toast.makeText(this@RegistrarHallazgoActivity, "Error de red", Toast.LENGTH_SHORT).show()
+                }
+            })
         }
 
         btnOtro.setOnClickListener { enviarDatos(false) }
         btnFinalizar.setOnClickListener { enviarDatos(true) }
+    }
+
+    private fun validarDocumento(tipo: String, numero: String): Boolean {
+        return when (tipo) {
+            "Cédula de Ciudadanía", "Tarjeta de Identidad", "Licencia de Conducción" -> numero.length in 8..10
+            "Pasaporte" -> numero.length in 6..15
+            else -> numero.isNotEmpty()
+        }
     }
 
     private fun mostrarCalendario(editText: EditText) {
@@ -133,33 +158,22 @@ class RegistrarHallazgoActivity : BaseProtectedActivity() {
         try {
             val base64 = convertirUriABase64Optimizado(uri)
             if (esFrontal) {
-                imagenFrontalBase64 = base64;
-                btnFrontal.text = "Frontal ✓";
-                btnFrontal.setBackgroundColor(ContextCompat.getColor(this, android.R.color.holo_green_dark))
+                imagenFrontalBase64 = base64; btnFrontal.text = "Frontal ✓"; btnFrontal.setBackgroundColor(ContextCompat.getColor(this, android.R.color.holo_green_dark))
             } else {
-                imagenTraseraBase64 = base64;
-                btnTrasera.text = "Trasera ✓";
-                btnTrasera.setBackgroundColor(ContextCompat.getColor(this, android.R.color.holo_green_dark))
+                imagenTraseraBase64 = base64; btnTrasera.text = "Trasera ✓"; btnTrasera.setBackgroundColor(ContextCompat.getColor(this, android.R.color.holo_green_dark))
             }
-        } catch (e: Exception) {
-            Toast.makeText(this, "Error al procesar la imagen", Toast.LENGTH_SHORT).show()
-        }
+        } catch (e: Exception) {}
     }
 
-    // MAGIA DE COMPRESIÓN: Evita que MySQL estalle por exceso de texto
     private fun convertirUriABase64Optimizado(uri: Uri): String {
         var scale = 1
         BitmapFactory.Options().apply {
-            inJustDecodeBounds = true;
-            BitmapFactory.decodeStream(contentResolver.openInputStream(uri), null, this)
+            inJustDecodeBounds = true; BitmapFactory.decodeStream(contentResolver.openInputStream(uri), null, this)
         }.also {
-            // Escala agresiva: Reducimos la imagen a un máximo de 500x500 píxeles
             while (it.outWidth / scale / 2 >= 500 && it.outHeight / scale / 2 >= 500) scale *= 2
         }
         val out = ByteArrayOutputStream()
-        // Calidad al 30% (Suficiente para ver un documento sin colapsar la BD)
-        BitmapFactory.decodeStream(contentResolver.openInputStream(uri), null, BitmapFactory.Options().apply { inSampleSize = scale })
-            ?.compress(Bitmap.CompressFormat.JPEG, 30, out)
+        BitmapFactory.decodeStream(contentResolver.openInputStream(uri), null, BitmapFactory.Options().apply { inSampleSize = scale })?.compress(Bitmap.CompressFormat.JPEG, 30, out)
         return Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)
     }
 

@@ -104,7 +104,7 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:layout_marginStart="12dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Nombre Integrante 1" android:textColor="@color/white" android:textStyle="bold" android:textSize="16sp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Wilderman Gonzales" android:textColor="@color/white" android:textStyle="bold" android:textSize="16sp"/>
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Desarrollador Backend / DBA" android:textColor="@color/grayOxford" android:textSize="12sp"/>
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Apasionado por la arquitectura de datos." android:textColor="@color/accentGold" android:textSize="12sp" android:layout_marginTop="2dp"/>
                 </LinearLayout>
@@ -129,7 +129,7 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:layout_marginStart="12dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Nombre Integrante 2" android:textColor="@color/white" android:textStyle="bold" android:textSize="16sp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Sebastian Grande Moreno" android:textColor="@color/white" android:textStyle="bold" android:textSize="16sp"/>
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Desarrollador Frontend Android" android:textColor="@color/grayOxford" android:textSize="12sp"/>
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Especialista en UI/UX y Kotlin." android:textColor="@color/accentGold" android:textSize="12sp" android:layout_marginTop="2dp"/>
                 </LinearLayout>
