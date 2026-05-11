@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/backgroundColor"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="REGISTRAR DOCUMENTO"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="@color/primaryMidnight"
+            android:layout_marginBottom="24dp"/>
+
+        <Spinner
+            android:id="@+id/spinnerTipoReg"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:background="@drawable/bg_card_premium"
+            android:layout_marginBottom="16dp"/>
+
+        <EditText
+            android:id="@+id/etNumReg"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Número de Documento"
+            android:background="@drawable/bg_card_premium"
+            android:padding="16dp"
+            android:inputType="number"
+            android:layout_marginBottom="16dp"/>
+
+        <EditText
+            android:id="@+id/etExpReg"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Fecha de Expedición (YYYY-MM-DD)"
+            android:background="@drawable/bg_card_premium"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp"/>
+
+        <EditText
+            android:id="@+id/etNacReg"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Fecha de Nacimiento (YYYY-MM-DD)"
+            android:background="@drawable/bg_card_premium"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp"/>
+
+        <EditText
+            android:id="@+id/etUbicacionReg"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="¿Dónde lo dejaste? (Ej. CAI Kennedy)"
+            android:background="@drawable/bg_card_premium"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <Button
+                android:id="@+id/btnFotoFrontal"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:text="Foto Frontal"
+                android:backgroundTint="@color/grayOxford"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnFotoTrasera"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:text="Foto Trasera"
+                android:backgroundTint="@color/grayOxford"
+                android:layout_marginStart="4dp"/>
+        </LinearLayout>
+
+        <Switch
+            android:id="@+id/switchRecompensa"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="¿Desea solicitar recompensa económica?"
+            android:textColor="@color/primaryMidnight"
+            android:textStyle="bold"
+            android:layout_marginBottom="24dp"/>
+
+        <Button
+            android:id="@+id/btnSubirOtro"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="GUARDAR Y SUBIR OTRO"
+            android:backgroundTint="@color/white"
+            android:textColor="@color/primaryMidnight"
+            android:layout_marginBottom="12dp"/>
+
+        <Button
+            android:id="@+id/btnSubirFinalizar"
+            android:layout_width="match_parent"
+            android:layout_height="65dp"
+            android:text="GUARDAR Y FINALIZAR"
+            android:textStyle="bold"
+            android:backgroundTint="@color/accentGold"
+            android:textColor="@color/primaryMidnight"/>
+
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/backgroundColor"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:id="@+id/llContenedorPrincipal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <LinearLayout
+            android:id="@+id/llFormularioBusqueda"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="BUSCAR MI DOCUMENTO" android:textStyle="bold" android:textSize="22sp" android:textColor="@color/primaryMidnight" android:layout_marginBottom="20dp"/>
+
+            <Spinner android:id="@+id/spinnerTipoDocBuscar" android:layout_width="match_parent" android:layout_height="55dp" android:background="@drawable/bg_card_premium" android:layout_marginBottom="12dp"/>
+
+            <EditText android:id="@+id/etNumDocBuscar" android:layout_width="match_parent" android:layout_height="55dp" android:hint="Número de Documento" android:background="@drawable/bg_card_premium" android:padding="16dp" android:inputType="number" android:layout_marginBottom="12dp"/>
+
+            <EditText android:id="@+id/etFechaExpBuscar" android:layout_width="match_parent" android:layout_height="55dp" android:hint="Fecha Expedición (Toque aquí)" android:background="@drawable/bg_card_premium" android:padding="16dp" android:focusable="false" android:clickable="true" android:layout_marginBottom="12dp"/>
+
+            <EditText android:id="@+id/etFechaNacBuscar" android:layout_width="match_parent" android:layout_height="55dp" android:hint="Fecha Nacimiento (Toque aquí)" android:background="@drawable/bg_card_premium" android:padding="16dp" android:focusable="false" android:clickable="true" android:layout_marginBottom="24dp"/>
+
+            <Button android:id="@+id/btnBuscarDoc" android:layout_width="match_parent" android:layout_height="60dp" android:text="BUSCAR AHORA" android:backgroundTint="@color/accentGold" android:textColor="@color/primaryMidnight" android:textStyle="bold"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llResultadosDinamicos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="¡DOCUMENTO ENCONTRADO!" android:textAlignment="center" android:textColor="@color/successGreen" android:textStyle="bold" android:textSize="18sp" android:layout_marginBottom="16dp"/>
+
+            <LinearLayout
+                android:id="@+id/sectionUbicacion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_card_premium"
+                android:padding="16dp"
+                android:layout_marginBottom="12dp"
+                android:visibility="gone">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="📍 Ubicación de Entrega" android:textStyle="bold" android:textColor="@color/primaryMidnight"/>
+                <TextView android:id="@+id/tvUbicacionResultado" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Cargando..." android:textColor="@color/grayOxford"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/sectionFotos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_card_premium"
+                android:padding="16dp"
+                android:layout_marginBottom="12dp"
+                android:visibility="gone">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="📸 Evidencia Fotográfica" android:textStyle="bold" android:textColor="@color/primaryMidnight" android:layout_marginBottom="8dp"/>
+                <ImageView android:id="@+id/ivFotoFrontalResult" android:layout_width="match_parent" android:layout_height="200dp" android:scaleType="centerCrop" android:layout_marginBottom="8dp" android:background="#EEEEEE"/>
+                <ImageView android:id="@+id/ivFotoTraseraResult" android:layout_width="match_parent" android:layout_height="200dp" android:scaleType="centerCrop" android:background="#EEEEEE"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/sectionEnvio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_card_premium"
+                android:backgroundTint="#FFFDF5"
+                android:padding="16dp"
+                android:layout_marginBottom="12dp"
+                android:visibility="gone">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🚚 Dirección de Domicilio" android:textStyle="bold" android:textColor="@color/accentGold" android:layout_marginBottom="8dp"/>
+                <EditText android:id="@+id/etDireccionEnvio" android:layout_width="match_parent" android:layout_height="55dp" android:hint="Escribe tu dirección exacta" android:background="@drawable/bg_card_premium" android:padding="16dp"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/llSelectorPlanes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <Button android:id="@+id/btnPlanBasico" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Básico (Gratis)" android:backgroundTint="@color/grayOxford" android:layout_marginBottom="8dp"/>
+                <Button android:id="@+id/btnPlanEstandar" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Estándar ($8.000)" android:backgroundTint="@color/primaryMidnight" android:layout_marginBottom="8dp"/>
+                <Button android:id="@+id/btnPlanPremium" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Premium ($15.000)" android:backgroundTint="@color/accentGold" android:textColor="@color/primaryMidnight" android:textStyle="bold"/>
+            </LinearLayout>
+
+            <Button android:id="@+id/btnFinalizarProceso" android:layout_width="match_parent" android:layout_height="60dp" android:text="SOLICITAR Y FINALIZAR" android:visibility="gone" android:backgroundTint="@color/successGreen" android:layout_marginTop="16dp"/>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

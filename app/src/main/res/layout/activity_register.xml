@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/primaryMidnight"
+    android:gravity="center"
+    android:padding="32dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="CREAR CUENTA"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="@color/white"
+        android:layout_marginBottom="32dp"/>
+
+    <EditText
+        android:id="@+id/etRegNombre"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:hint="Nombre completo"
+        android:textColorHint="@color/grayOxford"
+        android:textColor="@color/textPrimary"
+        android:background="@drawable/bg_card_premium"
+        android:padding="16dp"
+        android:inputType="textPersonName"
+        android:layout_marginBottom="16dp"/>
+
+    <EditText
+        android:id="@+id/etRegEmail"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:hint="Correo electrónico"
+        android:textColorHint="@color/grayOxford"
+        android:textColor="@color/textPrimary"
+        android:background="@drawable/bg_card_premium"
+        android:padding="16dp"
+        android:inputType="textEmailAddress"
+        android:layout_marginBottom="16dp"/>
+
+    <EditText
+        android:id="@+id/etRegTelefono"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:hint="Teléfono (Opcional)"
+        android:textColorHint="@color/grayOxford"
+        android:textColor="@color/textPrimary"
+        android:background="@drawable/bg_card_premium"
+        android:padding="16dp"
+        android:inputType="phone"
+        android:layout_marginBottom="16dp"/>
+
+    <EditText
+        android:id="@+id/etRegPassword"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:hint="Contraseña"
+        android:textColorHint="@color/grayOxford"
+        android:textColor="@color/textPrimary"
+        android:background="@drawable/bg_card_premium"
+        android:padding="16dp"
+        android:inputType="textPassword"
+        android:layout_marginBottom="32dp"/>
+
+    <Button
+        android:id="@+id/btnRegGuardar"
+        android:layout_width="match_parent"
+        android:layout_height="65dp"
+        android:text="REGISTRARSE"
+        android:textStyle="bold"
+        android:backgroundTint="@color/accentGold"
+        android:textColor="@color/primaryMidnight"
+        android:layout_marginBottom="16dp"/>
+
+    <Button
+        android:id="@+id/btnRegVolver"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="Volver al Login"
+        android:textStyle="bold"
+        android:backgroundTint="@android:color/transparent"
+        android:textColor="@color/white"
+        android:elevation="0dp"/>
+
+</LinearLayout>
