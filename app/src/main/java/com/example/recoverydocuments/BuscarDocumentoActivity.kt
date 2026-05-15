@@ -1,8 +1,10 @@
 package com.example.recoverydocuments
 
 import android.app.DatePickerDialog
+import android.graphics.BitmapFactory
 import android.os.Bundle
 import android.transition.TransitionManager
+import android.util.Base64
 import android.view.View
 import android.view.ViewGroup
 import android.widget.*
@@ -56,7 +58,6 @@ class BuscarDocumentoActivity : BaseProtectedActivity() {
                 return@setOnClickListener
             }
 
-            // REGLA DE SEGURIDAD (Igual a la de registro)
             if (!validarDocumento(tipo, num)) {
                 etNumero.error = "Longitud no válida para $tipo"
                 etNumero.requestFocus()
@@ -90,7 +91,6 @@ class BuscarDocumentoActivity : BaseProtectedActivity() {
             })
         }
 
-        // --- LÓGICA DE SUSCRIPCIONES (Intacta) ---
         findViewById<Button>(R.id.btnPlanBasico).setOnClickListener {
             TransitionManager.beginDelayedTransition(llContenedor)
             llPlanes.visibility = View.GONE; secUbicacion.visibility = View.VISIBLE; tvUbi.text = ubicacionEntrega; btnFinalizar.visibility = View.VISIBLE
@@ -100,12 +100,14 @@ class BuscarDocumentoActivity : BaseProtectedActivity() {
             TransitionManager.beginDelayedTransition(llContenedor)
             llPlanes.visibility = View.GONE; secUbicacion.visibility = View.VISIBLE; secFotos.visibility = View.VISIBLE
             tvUbi.text = ubicacionEntrega; btnFinalizar.visibility = View.VISIBLE
+            cargarFotosServidor(ivFrontal, ivTrasera)
         }
 
         findViewById<Button>(R.id.btnPlanPremium).setOnClickListener {
             TransitionManager.beginDelayedTransition(llContenedor)
             llPlanes.visibility = View.GONE; secUbicacion.visibility = View.VISIBLE; secFotos.visibility = View.VISIBLE; secEnvio.visibility = View.VISIBLE
             tvUbi.text = ubicacionEntrega; btnFinalizar.visibility = View.VISIBLE
+            cargarFotosServidor(ivFrontal, ivTrasera)
         }
 
         btnFinalizar.setOnClickListener {
@@ -129,5 +131,34 @@ class BuscarDocumentoActivity : BaseProtectedActivity() {
             val dia = if (d < 10) "0$d" else "$d"
             editText.setText("$y-$mes-$dia")
         }, c.get(Calendar.YEAR), c.get(Calendar.MONTH), c.get(Calendar.DAY_OF_MONTH)).show()
+    }
+
+    // AQUI OCURRE LA MAGIA DE VERDAD PARA CARGAR LAS FOTOS
+    private fun cargarFotosServidor(ivF: ImageView, ivT: ImageView) {
+        val id = documentoIdEncontrado ?: return
+        val token = "Bearer ${SessionManager.token}"
+        Toast.makeText(this, "Descargando evidencia fotográfica...", Toast.LENGTH_SHORT).show()
+
+        RetrofitClient.instance.obtenerFotosDocumento(token, id).enqueue(object : Callback<FotosResponse> {
+            override fun onResponse(call: Call<FotosResponse>, response: Response<FotosResponse>) {
+                if (response.isSuccessful) {
+                    val fotos = response.body()
+                    try {
+                        val bytesF = Base64.decode(fotos?.imagen_frontal, Base64.DEFAULT)
+                        ivF.setImageBitmap(BitmapFactory.decodeByteArray(bytesF, 0, bytesF.size))
+
+                        val bytesT = Base64.decode(fotos?.imagen_trasera, Base64.DEFAULT)
+                        ivT.setImageBitmap(BitmapFactory.decodeByteArray(bytesT, 0, bytesT.size))
+                    } catch (e: Exception) {
+                        Toast.makeText(this@BuscarDocumentoActivity, "Error procesando imágenes", Toast.LENGTH_SHORT).show()
+                    }
+                } else {
+                    Toast.makeText(this@BuscarDocumentoActivity, "Error cargando fotos del servidor", Toast.LENGTH_SHORT).show()
+                }
+            }
+            override fun onFailure(call: Call<FotosResponse>, t: Throwable) {
+                Toast.makeText(this@BuscarDocumentoActivity, "Error de red al cargar fotos", Toast.LENGTH_SHORT).show()
+            }
+        })
     }
 }

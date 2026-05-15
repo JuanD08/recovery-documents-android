@@ -17,39 +17,38 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        val etEmail = findViewById<EditText>(R.id.etLoginEmail)
-        val etPassword = findViewById<EditText>(R.id.etLoginPassword)
-        val btnIngresar = findViewById<Button>(R.id.btnLoginIngresar)
-        val tvIrRegistro = findViewById<TextView>(R.id.tvLoginIrRegistro)
+        val etEmail = findViewById<EditText>(R.id.etEmail)
+        val etPassword = findViewById<EditText>(R.id.etPassword)
+        val btnLogin = findViewById<Button>(R.id.btnLogin)
+        val tvRegistrarse = findViewById<TextView>(R.id.tvRegistrarse)
+        val tvOlvidoPassword = findViewById<TextView>(R.id.tvOlvidoPassword)
 
-        btnIngresar.setOnClickListener {
-            val emailStr = etEmail.text.toString().trim()
-            val passStr = etPassword.text.toString().trim()
+        btnLogin.setOnClickListener {
+            val email = etEmail.text.toString().trim()
+            val password = etPassword.text.toString().trim()
 
-            if (emailStr.isEmpty() || passStr.isEmpty()) {
-                Toast.makeText(this, "Por favor llena todos los campos", Toast.LENGTH_SHORT).show()
+            if (email.isEmpty() || password.isEmpty()) {
+                Toast.makeText(this, "Ingrese todos los datos", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
-            // Usamos password_hash porque así lo definimos en Models.kt mapeando tu BD
-            val request = LoginRequest(email = emailStr, password_hash = passStr)
-            Toast.makeText(this, "Conectando al servidor...", Toast.LENGTH_SHORT).show()
+            val request = LoginRequest(email, password)
+            Toast.makeText(this, "Verificando...", Toast.LENGTH_SHORT).show()
 
             RetrofitClient.instance.login(request).enqueue(object : Callback<LoginResponse> {
                 override fun onResponse(call: Call<LoginResponse>, response: Response<LoginResponse>) {
-                    if (response.isSuccessful && response.body() != null) {
-                        val respuesta = response.body()!!
+                    if (response.isSuccessful) {
+                        val loginResponse = response.body()
 
-                        // Guardamos los datos de la sesión para toda la app
-                        SessionManager.token = respuesta.token
-                        SessionManager.nombreUsuario = respuesta.usuario?.nombre
-                        SessionManager.saldo = respuesta.usuario?.saldo ?: 0.0
+                        // AQUÍ GUARDAMOS TODOS LOS DATOS PERFECTAMENTE
+                        SessionManager.token = loginResponse?.token
+                        SessionManager.userId = loginResponse?.usuario?.id
+                        SessionManager.nombreUsuario = loginResponse?.usuario?.nombre // <-- Guardamos el nombre
+                        SessionManager.saldo = loginResponse?.usuario?.saldo ?: 0.0
 
-                        Toast.makeText(this@MainActivity, "¡Bienvenido ${SessionManager.nombreUsuario}!", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this@MainActivity, "Bienvenido", Toast.LENGTH_SHORT).show()
 
-                        // Redirigir al Home (Esta pantalla la crearemos en el siguiente paso)
-                        val intent = Intent(this@MainActivity, HomeActivity::class.java)
-                        startActivity(intent)
+                        startActivity(Intent(this@MainActivity, HomeActivity::class.java))
                         finish()
                     } else {
                         Toast.makeText(this@MainActivity, "Credenciales incorrectas", Toast.LENGTH_LONG).show()
@@ -57,14 +56,17 @@ class MainActivity : AppCompatActivity() {
                 }
 
                 override fun onFailure(call: Call<LoginResponse>, t: Throwable) {
-                    Toast.makeText(this@MainActivity, "Error de conexión con el servidor (Docker)", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this@MainActivity, "Error de red: Revise su conexión", Toast.LENGTH_LONG).show()
                 }
             })
         }
 
-        tvIrRegistro.setOnClickListener {
-            val intent = Intent(this, RegisterActivity::class.java)
-            startActivity(intent)
+        tvRegistrarse.setOnClickListener {
+            startActivity(Intent(this, RegisterActivity::class.java))
+        }
+
+        tvOlvidoPassword.setOnClickListener {
+            startActivity(Intent(this, ForgotPasswordActivity::class.java))
         }
     }
 }

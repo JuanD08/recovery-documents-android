@@ -19,15 +19,10 @@
             android:orientation="vertical">
 
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="BUSCAR MI DOCUMENTO" android:textStyle="bold" android:textSize="22sp" android:textColor="@color/primaryMidnight" android:layout_marginBottom="20dp"/>
-
             <Spinner android:id="@+id/spinnerTipoDocBuscar" android:layout_width="match_parent" android:layout_height="55dp" android:background="@drawable/bg_card_premium" android:layout_marginBottom="12dp"/>
-
             <EditText android:id="@+id/etNumDocBuscar" android:layout_width="match_parent" android:layout_height="55dp" android:hint="Número de Documento" android:background="@drawable/bg_card_premium" android:padding="16dp" android:inputType="number" android:layout_marginBottom="12dp"/>
-
             <EditText android:id="@+id/etFechaExpBuscar" android:layout_width="match_parent" android:layout_height="55dp" android:hint="Fecha Expedición (Toque aquí)" android:background="@drawable/bg_card_premium" android:padding="16dp" android:focusable="false" android:clickable="true" android:layout_marginBottom="12dp"/>
-
             <EditText android:id="@+id/etFechaNacBuscar" android:layout_width="match_parent" android:layout_height="55dp" android:hint="Fecha Nacimiento (Toque aquí)" android:background="@drawable/bg_card_premium" android:padding="16dp" android:focusable="false" android:clickable="true" android:layout_marginBottom="24dp"/>
-
             <Button android:id="@+id/btnBuscarDoc" android:layout_width="match_parent" android:layout_height="60dp" android:text="BUSCAR AHORA" android:backgroundTint="@color/accentGold" android:textColor="@color/primaryMidnight" android:textStyle="bold"/>
         </LinearLayout>
 
@@ -87,7 +82,10 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
                 <Button android:id="@+id/btnPlanBasico" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Básico (Gratis)" android:backgroundTint="@color/grayOxford" android:layout_marginBottom="8dp"/>
-                <Button android:id="@+id/btnPlanEstandar" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Estándar ($8.000)" android:backgroundTint="@color/primaryMidnight" android:layout_marginBottom="8dp"/>
+
+                <!-- AQUÍ LE PUSIMOS LETRA BLANCA PARA QUE RESALTE -->
+                <Button android:id="@+id/btnPlanEstandar" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Estándar ($8.000)" android:backgroundTint="@color/primaryMidnight" android:textColor="#FFFFFF" android:layout_marginBottom="8dp"/>
+
                 <Button android:id="@+id/btnPlanPremium" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Premium ($15.000)" android:backgroundTint="@color/accentGold" android:textColor="@color/primaryMidnight" android:textStyle="bold"/>
             </LinearLayout>
 
